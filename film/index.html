@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мої улюблені фільми</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- theme.js без defer: встановлює тему ще до показу сторінки, щоб не було «спалаху» світлої теми -->
+    <script src="theme.js"></script>
+    <!-- films.js — дані про фільми, script.js — уся логіка сторінки -->
+    <script src="films.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body id="top">
+
+    <header class="header">
+        <div class="container header__inner">
+            <a href="#top" class="logo">Мої улюблені фільми</a>
+            <nav class="nav" id="nav">
+                <ul class="nav__list">
+                    <li><a href="#fantasy" class="nav__link">Фантастика</a></li>
+                    <li><a href="#drama" class="nav__link">Драма</a></li>
+                    <li><a href="#comedy" class="nav__link">Комедія</a></li>
+                    <li><a href="#action" class="nav__link">Екшн</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" type="button" aria-label="Темна тема" aria-pressed="false">
+                <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">🌙</span>
+                <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀️</span>
+            </button>
+            <button class="burger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="nav">
+                <span class="burger__line"></span>
+                <span class="burger__line"></span>
+                <span class="burger__line"></span>
+            </button>
+        </div>
+        <!-- Смуга прогресу прокрутки сторінки -->
+        <progress class="progress" max="100" value="0" aria-hidden="true"></progress>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero__title">Мої улюблені фільми</h1>
+                <p class="hero__text">Добірка фільмів, які я люблю переглядати знову і знову. Шукай, фільтруй, став оцінки — або дозволь сайту обрати фільм за тебе.</p>
+            </div>
+        </section>
+
+        <!-- Панель пошуку, фільтрів і сортування -->
+        <section class="toolbar" aria-label="Пошук і фільтри">
+            <div class="container toolbar__inner">
+                <div class="toolbar__row">
+                    <label class="search">
+                        <span class="visually-hidden">Пошук фільму</span>
+                        <span class="search__icon" aria-hidden="true">🔍</span>
+                        <input class="search__input" type="search" placeholder="Назва, режисер або актор…" autocomplete="off">
+                    </label>
+
+                    <label class="sort">
+                        <span class="sort__label">Сортування:</span>
+                        <select class="sort__select">
+                            <option value="default">За замовчуванням</option>
+                            <option value="year-desc">Спочатку нові</option>
+                            <option value="year-asc">Спочатку старі</option>
+                            <option value="title">За назвою (А–Я)</option>
+                            <option value="rating">За моєю оцінкою</option>
+                        </select>
+                    </label>
+
+                    <button class="random" type="button">
+                        <span aria-hidden="true">🎲</span>
+                        <span class="random__text">Що подивитися сьогодні?</span>
+                    </button>
+                </div>
+
+                <div class="toolbar__row">
+                    <div class="chips" role="group" aria-label="Фільтр за жанром">
+                        <button class="chip chip--genre" type="button" data-genre="all" aria-pressed="true">Усі</button>
+                        <button class="chip chip--genre genre--fantasy" type="button" data-genre="fantasy" aria-pressed="false">Фантастика</button>
+                        <button class="chip chip--genre genre--drama" type="button" data-genre="drama" aria-pressed="false">Драма</button>
+                        <button class="chip chip--genre genre--comedy" type="button" data-genre="comedy" aria-pressed="false">Комедія</button>
+                        <button class="chip chip--genre genre--action" type="button" data-genre="action" aria-pressed="false">Екшн</button>
+                    </div>
+
+                    <div class="chips" role="group" aria-label="Мої списки">
+                        <button class="chip chip--list" type="button" data-list="favorites" aria-pressed="false">♥ Обране</button>
+                        <button class="chip chip--list" type="button" data-list="watchlist" aria-pressed="false">🔖 Переглянути ще раз</button>
+                    </div>
+                </div>
+
+                <p class="toolbar__status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <!-- Секції жанрів: картки створює script.js з даних у films.js -->
+        <section id="fantasy" class="genre genre--fantasy">
+            <div class="container">
+                <h2 class="genre__title">Фантастика</h2>
+                <div class="cards"></div>
+            </div>
+        </section>
+
+        <section id="drama" class="genre genre--drama">
+            <div class="container">
+                <h2 class="genre__title">Драма</h2>
+                <div class="cards"></div>
+            </div>
+        </section>
+
+        <section id="comedy" class="genre genre--comedy">
+            <div class="container">
+                <h2 class="genre__title">Комедія</h2>
+                <div class="cards"></div>
+            </div>
+        </section>
+
+        <section id="action" class="genre genre--action">
+            <div class="container">
+                <h2 class="genre__title">Екшн</h2>
+                <div class="cards"></div>
+            </div>
+        </section>
+
+        <!-- Показується, коли за фільтрами нічого не знайдено -->
+        <div class="empty" hidden>
+            <p class="empty__icon" aria-hidden="true">🎬</p>
+            <p class="empty__text">Нічого не знайдено</p>
+            <button class="empty__reset" type="button">Скинути фільтри</button>
+        </div>
+
+        <noscript>
+            <p class="noscript">Щоб побачити фільми, увімкніть JavaScript у браузері.</p>
+        </noscript>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Мої улюблені фільми</p>
+            <a href="#top" class="footer__up">Нагору ↑</a>
+        </div>
+    </footer>
+
+    <!-- Шаблон картки фільму: script.js копіює його для кожного фільму -->
+    <template id="card-template">
+        <article class="card">
+            <div class="card__poster card__poster--loading">
+                <img class="card__img" alt="" loading="lazy" decoding="async">
+                <span class="card__year"></span>
+                <div class="card__marks">
+                    <button class="mark mark--fav" type="button" aria-pressed="false">♥</button>
+                    <button class="mark mark--watch" type="button" aria-pressed="false">🔖</button>
+                </div>
+            </div>
+            <div class="card__body">
+                <h3 class="card__title">
+                    <button class="card__open" type="button" aria-haspopup="dialog"></button>
+                </h3>
+                <p class="card__meta"></p>
+                <p class="card__text"></p>
+                <div class="card__actions">
+                    <div class="rating" role="group">
+                        <button class="rating__star" type="button" data-value="1">★</button>
+                        <button class="rating__star" type="button" data-value="2">★</button>
+                        <button class="rating__star" type="button" data-value="3">★</button>
+                        <button class="rating__star" type="button" data-value="4">★</button>
+                        <button class="rating__star" type="button" data-value="5">★</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <!-- Модальне вікно з описом фільму (заповнюється в script.js) -->
+    <dialog class="modal" aria-labelledby="modal-title">
+        <div class="modal__inner">
+            <!-- Розмита копія постера на фоні вікна -->
+            <img class="modal__bg" alt="" aria-hidden="true">
+
+            <button class="modal__close" type="button" aria-label="Закрити">&times;</button>
+
+            <div class="modal__content">
+                <img class="modal__img" alt="">
+                <div class="modal__info">
+                    <p class="modal__genre"></p>
+                    <h2 class="modal__title" id="modal-title"></h2>
+                    <p class="modal__meta"></p>
+
+                    <div class="modal__actions">
+                        <div class="rating rating--large" role="group" aria-label="Моя оцінка">
+                            <button class="rating__star" type="button" data-value="1" aria-label="Оцінка 1 з 5">★</button>
+                            <button class="rating__star" type="button" data-value="2" aria-label="Оцінка 2 з 5">★</button>
+                            <button class="rating__star" type="button" data-value="3" aria-label="Оцінка 3 з 5">★</button>
+                            <button class="rating__star" type="button" data-value="4" aria-label="Оцінка 4 з 5">★</button>
+                            <button class="rating__star" type="button" data-value="5" aria-label="Оцінка 5 з 5">★</button>
+                        </div>
+                        <button class="pill mark--fav" type="button" aria-pressed="false">♥ В обране</button>
+                        <button class="pill mark--watch" type="button" aria-pressed="false">🔖 Переглянути ще раз</button>
+                    </div>
+
+                    <dl class="details">
+                        <div class="details__row"><dt>Країна</dt><dd class="modal__country"></dd></div>
+                        <div class="details__row"><dt>Тривалість</dt><dd class="modal__duration"></dd></div>
+                        <div class="details__row"><dt>У ролях</dt><dd class="modal__cast"></dd></div>
+                    </dl>
+                    <p class="details__text modal__description"></p>
+
+                    <!-- Трейлер: відео з'являється лише після натискання кнопки -->
+                    <div class="trailer">
+                        <div class="trailer__video"></div>
+                        <div class="trailer__buttons">
+                            <button class="pill pill--accent trailer__play" type="button">▶ Дивитися трейлер</button>
+                            <a class="pill trailer__link" target="_blank" rel="noopener">Відкрити на YouTube ↗</a>
+                            <button class="pill modal__share" type="button">🔗 Скопіювати посилання</button>
+                        </div>
+                    </div>
+
+                    <!-- Перехід між фільмами (також клавішами ← →) -->
+                    <div class="modal__nav">
+                        <button class="pill modal__prev" type="button">‹ Попередній</button>
+                        <span class="modal__counter"></span>
+                        <button class="pill modal__next" type="button">Наступний ›</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <a href="#top" class="to-top" aria-label="Прокрутити нагору">↑</a>
+
+</body>
+</html>
